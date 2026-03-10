@@ -1,0 +1,30 @@
+- Pages only compose components and hooks; no business logic in pages
+- No direct API calls from components; always go through services
+- All services must use the centralized HTTP client (lib/http.ts)
+- All form validation must use Zod schemas defined in services/schemas/
+- Use React Hook Form for all forms; never use uncontrolled forms manually
+- Components must be typed with explicit props interfaces (no inline types)
+- Use Server Components by default; only add 'use client' when interactivity is needed
+- Custom hooks must be the bridge between components and services
+- All new utils, hooks, services, and constants must have colocated tests in **tests**/
+- Types must stay in the types/ folder; do not define domain types inside components
+- Constants must stay in the constants/ folder with proper typing
+- Feature flags must be managed in config/featureFlags.ts and enforced via middleware
+- Comments in code must be in English
+- Error messages displayed to users must be in Spanish
+- Use TypeScript strict mode; avoid `any` unless explicitly justified
+- Use named exports over default exports (except for Next.js pages)
+- Use date-fns for all date operations; never use raw Date manipulation
+- Keep components small and focused; extract sub-components when exceeding ~150 lines
+- Mock data for development must live in mocks/ folder, never hardcoded in components
+- Schemas (Zod) validate both request payloads and API responses when needed
+- Use shadcn/ui + TailwindCSS as the primary UI kit; never use MUI in this project
+- Use Lucide React for all icons; no raw inline SVG unless no Lucide equivalent exists
+- All landing page text content must live in constants/content.ts; never hardcode copy in components
+- Design tokens (colors, fonts, spacing) must be defined in theme/tokens.ts; never use raw hex values in components
+- WhatsApp config (phone, message templates) must live in config/whatsapp.ts
+- PaymentGateway interface must be the abstraction layer; never call Wompi/MercadoPago SDK directly from components
+- Environment variables must be accessed through lib/env.ts, never via process.env directly
+- Do not add browser warnings or console.log in production code; use lib/logger.ts
+- Respect SOLID principles; keep hooks and services focused on one concern
+- All mocked data used in Phase 1 must have a corresponding BE spec in spec-be/features/

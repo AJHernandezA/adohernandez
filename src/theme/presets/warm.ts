@@ -1,0 +1,16 @@
+export const warmPreset: Record<string, string> = {
+  '--color-primary':         '#1C1309',
+  '--color-background':      '#FFFBF5',
+  '--color-surface':         '#FEF9EE',
+  '--color-accent':          '#D97706',
+  '--color-accent-muted':    '#FEF3C7',
+  '--color-text-primary':    '#1C1309',
+  '--color-text-secondary':  '#78350F',
+  '--color-text-muted':      '#92400E',
+  '--color-border':          '#FDE68A',
+  '--color-success':         '#10B981',
+  '--color-error':           '#EF4444',
+  '--font-heading':          "'Syne', sans-serif",
+  '--font-body':             "'DM Sans', sans-serif",
+  '--font-mono':             "'JetBrains Mono', monospace",
+}

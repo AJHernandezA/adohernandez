@@ -1,0 +1,244 @@
+{
+  "feature": "FEATURE-NAME",
+  "objective": "Descripción clara del objetivo de la feature",
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Domain & Types",
+      "description": "Definir tipos, constantes y esquemas de validación",
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Crear tipos e interfaces TypeScript",
+          "description": "Definir los modelos de datos del dominio",
+          "steps": [
+            {
+              "id": 1.1,
+              "action": "create_file",
+              "path": "src/types/[nombre].ts",
+              "description": "Interfaces y tipos del dominio"
+            },
+            {
+              "id": 1.2,
+              "action": "create_file",
+              "path": "src/services/schemas/[nombre].ts",
+              "description": "Esquemas Zod de validación",
+              "validations": [
+                "campo1: z.string()",
+                "campo2: z.number()",
+                "campo3: z.enum()"
+              ]
+            },
+            {
+              "id": 1.3,
+              "action": "create_file",
+              "path": "src/constants/[nombre].ts",
+              "description": "Constantes de negocio (si aplica)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Service Layer",
+      "description": "Implementar comunicación con el backend API",
+      "tasks": [
+        {
+          "id": 2,
+          "title": "Crear servicio de API",
+          "description": "Funciones que consumen endpoints del backend",
+          "steps": [
+            {
+              "id": 2.1,
+              "action": "create_file",
+              "path": "src/services/[NombreService].ts",
+              "description": "Servicio con métodos HTTP",
+              "methods": [
+                "getAll()",
+                "getById(id)",
+                "create(data)",
+                "update(id, data)"
+              ]
+            },
+            {
+              "id": 2.2,
+              "action": "create_file",
+              "path": "src/mocks/data/[nombre].ts",
+              "description": "Datos mock para desarrollo y testing"
+            },
+            {
+              "id": 2.3,
+              "action": "create_file",
+              "path": "src/mocks/templates/[nombre].ts",
+              "description": "Templates de objetos mock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "UI Logic (Hooks)",
+      "description": "Crear custom hooks que orquestan servicios y estado",
+      "tasks": [
+        {
+          "id": 3,
+          "title": "Crear custom hook",
+          "description": "Hook que gestiona estado y consume servicios",
+          "steps": [
+            {
+              "id": 3.1,
+              "action": "create_file",
+              "path": "src/hooks/[useNombreHook].ts",
+              "description": "Custom hook principal"
+            },
+            {
+              "id": 3.2,
+              "action": "implement_state",
+              "states": ["data", "loading", "error"],
+              "description": "Gestión de estado con useState"
+            },
+            {
+              "id": 3.3,
+              "action": "implement_actions",
+              "actions": ["fetchData", "submitForm", "handleError"],
+              "description": "Acciones expuestas al componente"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Presentation (Components & Pages)",
+      "description": "Crear componentes de UI y páginas del App Router",
+      "tasks": [
+        {
+          "id": 4,
+          "title": "Crear componentes",
+          "description": "Componentes de UI con MUI",
+          "steps": [
+            {
+              "id": 4.1,
+              "action": "create_file",
+              "path": "src/components/[dominio]/[Componente].tsx",
+              "description": "Componente principal con props tipadas"
+            },
+            {
+              "id": 4.2,
+              "action": "create_file",
+              "path": "src/app/[ruta]/page.tsx",
+              "description": "Página del App Router"
+            },
+            {
+              "id": 4.3,
+              "action": "implement_ui",
+              "description": "UI con estados de loading, error, empty, success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Configuration & Integration",
+      "description": "Configurar feature flags, navegación y permisos",
+      "tasks": [
+        {
+          "id": 5,
+          "title": "Configurar integración",
+          "description": "Feature flags, navegación y middleware",
+          "steps": [
+            {
+              "id": 5.1,
+              "action": "modify_file",
+              "path": "src/config/featureFlags.ts",
+              "description": "Agregar feature flag para la funcionalidad"
+            },
+            {
+              "id": 5.2,
+              "action": "modify_file",
+              "path": "src/config/backofficeNav.ts",
+              "description": "Agregar entrada de navegación (si es admin)"
+            },
+            {
+              "id": 5.3,
+              "action": "modify_file",
+              "path": "middleware.ts",
+              "description": "Agregar regla de protección de ruta (si aplica)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 6,
+      "name": "Testing & Validation",
+      "description": "Tests unitarios y validación manual",
+      "tasks": [
+        {
+          "id": 6,
+          "title": "Tests unitarios",
+          "description": "Tests de servicios, hooks y utils",
+          "steps": [
+            {
+              "id": 6.1,
+              "action": "create_file",
+              "path": "src/services/__tests__/[NombreService].test.ts",
+              "framework": "Vitest",
+              "scenarios": ["happy path", "error handling", "edge cases"]
+            },
+            {
+              "id": 6.2,
+              "action": "create_file",
+              "path": "src/hooks/__tests__/[useNombreHook].test.ts",
+              "framework": "Vitest",
+              "scenarios": ["initial state", "fetch success", "fetch error"]
+            },
+            {
+              "id": 6.3,
+              "action": "manual_test",
+              "scenarios": ["authenticated user", "unauthorized", "responsive", "feature flag off"]
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "title": "Documentation & Cleanup",
+          "description": "Documentar y limpiar código",
+          "steps": [
+            {
+              "id": 7.1,
+              "action": "review_code",
+              "checks": ["no any types", "no console.log", "proper imports", "naming conventions"]
+            },
+            {
+              "id": 7.2,
+              "action": "run_all_tests",
+              "command": "npm run test"
+            },
+            {
+              "id": 7.3,
+              "action": "run_lint",
+              "command": "npm run lint"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_tasks": 7,
+  "estimated_completion_time": "X días",
+  "dependencies": [
+    "Backend endpoint disponible",
+    "Tipos de API definidos",
+    "Feature flag configurado"
+  ],
+  "notes": [
+    "Usar Server Components por defecto; 'use client' solo cuando sea necesario",
+    "Validar con Zod tanto inputs de formulario como respuestas de API",
+    "Mockear datos en mocks/ para desarrollo sin backend",
+    "Respetar la estructura de capas: Page → Hook → Service → API"
+  ]
+}
