@@ -1,0 +1,16 @@
+export const darkPreset: Record<string, string> = {
+  '--color-primary':         '#F9FAFB',
+  '--color-background':      '#0A0A0A',
+  '--color-surface':         '#111827',
+  '--color-accent':          '#818CF8',
+  '--color-accent-muted':    '#1E1B4B',
+  '--color-text-primary':    '#F9FAFB',
+  '--color-text-secondary':  '#9CA3AF',
+  '--color-text-muted':      '#6B7280',
+  '--color-border':          '#1F2937',
+  '--color-success':         '#10B981',
+  '--color-error':           '#EF4444',
+  '--font-heading':          "'Syne', sans-serif",
+  '--font-body':             "'DM Sans', sans-serif",
+  '--font-mono':             "'JetBrains Mono', monospace",
+}

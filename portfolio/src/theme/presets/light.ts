@@ -1,0 +1,16 @@
+export const lightPreset: Record<string, string> = {
+  '--color-primary':         '#0A0A0A',
+  '--color-background':      '#FFFFFF',
+  '--color-surface':         '#F9FAFB',
+  '--color-accent':          '#6366F1',
+  '--color-accent-muted':    '#EEF2FF',
+  '--color-text-primary':    '#0A0A0A',
+  '--color-text-secondary':  '#4B5563',
+  '--color-text-muted':      '#9CA3AF',
+  '--color-border':          '#E5E7EB',
+  '--color-success':         '#10B981',
+  '--color-error':           '#EF4444',
+  '--font-heading':          "'Syne', sans-serif",
+  '--font-body':             "'DM Sans', sans-serif",
+  '--font-mono':             "'JetBrains Mono', monospace",
+}

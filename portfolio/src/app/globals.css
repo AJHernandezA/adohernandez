@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary:         #0A0A0A;
+  --color-background:      #FFFFFF;
+  --color-surface:         #F9FAFB;
+  --color-accent:          #6366F1;
+  --color-accent-muted:    #EEF2FF;
+  --color-text-primary:    #0A0A0A;
+  --color-text-secondary:  #4B5563;
+  --color-text-muted:      #9CA3AF;
+  --color-border:          #E5E7EB;
+  --color-success:         #10B981;
+  --color-error:           #EF4444;
+  --font-heading:          'Syne', sans-serif;
+  --font-body:             'DM Sans', sans-serif;
+  --font-mono:             'JetBrains Mono', monospace;
+}
+
+[data-theme="dark"] {
+  --color-primary:         #F9FAFB;
+  --color-background:      #0A0A0A;
+  --color-surface:         #111827;
+  --color-accent:          #818CF8;
+  --color-accent-muted:    #1E1B4B;
+  --color-text-primary:    #F9FAFB;
+  --color-text-secondary:  #9CA3AF;
+  --color-text-muted:      #6B7280;
+  --color-border:          #1F2937;
+  --color-success:         #10B981;
+  --color-error:           #EF4444;
+}
+
+[data-theme="warm"] {
+  --color-primary:         #1C1309;
+  --color-background:      #FFFBF5;
+  --color-surface:         #FEF9EE;
+  --color-accent:          #D97706;
+  --color-accent-muted:    #FEF3C7;
+  --color-text-primary:    #1C1309;
+  --color-text-secondary:  #78350F;
+  --color-text-muted:      #92400E;
+  --color-border:          #FDE68A;
+  --color-success:         #10B981;
+  --color-error:           #EF4444;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
